@@ -604,6 +604,13 @@ const DATA = {
 /* ====== RENDER ENGINE — do not edit below ====== */
 const $=id=>document.getElementById(id);
 $("dateline").textContent=DATA.dateLong+"  ·  Authored "+DATA.feedTime;
+/* Staleness notice: if the authored view is >3 days old, say so plainly (accuracy = trust) */
+(function(){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(DATA.feedTime||"");if(!m)return;
+var age=Math.floor((Date.now()-Date.UTC(+m[1],+m[2]-1,+m[3]))/864e5);if(age<=3)return;
+var n=document.createElement("div");n.id="staleNote";n.setAttribute("role","note");
+n.style.cssText="margin-top:6px;padding:6px 10px;border-radius:6px;background:#fff4e0;border:1px solid #f0c27a;color:#7a4b00;font-size:12.5px;line-height:1.4";
+n.textContent="⚠ This market view was written "+age+" days ago ("+DATA.dateLong+"). Levels and narrative in the text below may be out of date — the crypto prices and chart widgets are live, but the macro board shows its own as-of date. A refreshed view is pending.";
+$("dateline").insertAdjacentElement("afterend",n);})();
 $("bottomline").innerHTML=DATA.bottomLine;
 $("gval").textContent="Risk score "+DATA.riskScore+"/100 — "+DATA.riskLabel;
 $("tilt").innerHTML=DATA.tilt;

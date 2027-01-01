@@ -1,70 +1,99 @@
 {
   "_comment": "Single source of truth for macro indicators (Plan A Tier 1). NOT YET wired into index.html render — see PLAN-macro-json.md for remaining steps. Each value carries a 'source' = the FRED / Trading Economics series ID it will auto-fetch from in Tier 2.",
-  "asOf": "2026-10-15",
-  "lastUpdated": "2026-10-20 07:00 WIB",
+  "asOf": "2026-12-31",
+  "lastUpdated": "2027-01-02 07:00 WIB",
   "values": {
     "us10y": {
       "label": "US 10Y Treasury",
       "value": "~5.2%",
-      "delta": "still near post-2007 high",
-      "note": "still pinned near ~5.2% into mid-October (5.24% on 1 Oct) — around the highest level since the 2007–08 financial crisis; the 10Y has climbed ~100+bps YTD (opened 2026 at 4.16%). Fed funds 3.75–4.00% after the 16 Sept hike; next FOMC 27–28 Oct, one more hike projected this year. Levels for 16–20 Oct not independently verified — see live macro board.",
-      "source": { "provider": "FRED", "series": "DGS10" }
+      "delta": "year-end close",
+      "note": "ended 2026 near ~5.2% (press reports, 31 Dec) after 5.06% on 30 Dec (FRED) — the year-end jump came with the oil spike. Highest daily close of 2026 on FRED: 5.31% (5 Oct)",
+      "source": {
+        "provider": "FRED",
+        "series": "DGS10"
+      }
     },
     "fedFunds": {
       "label": "Fed Funds Rate",
-      "value": "3.75–4.00%",
-      "delta": "hiked 25bp on 16 Sept",
-      "note": "first hike in 3 years, unanimous FOMC decision; the Fed's own Summary of Economic Projections points to at least one more hike before year-end",
-      "source": { "provider": "FRED", "series": "FEDFUNDS" }
+      "value": "4.00–4.25%",
+      "delta": "hiked again in December",
+      "note": "second 25bp hike of 2026 took effect 10 Dec (FRED), after the 16 Sept move; the range started the year at 3.50–3.75%",
+      "source": {
+        "provider": "FRED",
+        "series": "FEDFUNDS"
+      }
     },
     "usCPI": {
       "label": "US CPI (YoY)",
-      "value": "~3.4%",
-      "delta": "held steady",
-      "note": "August print (BLS, released 11 Sept): headline CPI +3.4% YoY, unchanged from July; core eased to its lowest annual pace since March 2021.",
-      "source": { "provider": "FRED", "series": "CPIAUCSL" }
+      "value": "~3.7%",
+      "delta": "November, up from ~3.4% in August",
+      "note": "calculated from the seasonally adjusted CPI index on FRED (Nov 2026 vs Nov 2025); the official unadjusted headline rate can differ by a tenth",
+      "source": {
+        "provider": "FRED",
+        "series": "CPIAUCSL"
+      }
     },
     "usPCE": {
       "label": "US PCE (YoY)",
-      "value": "~3.5%",
-      "delta": "unchanged since last update",
-      "note": "not independently re-verified this cycle; watch alongside the next CPI print",
-      "source": { "provider": "FRED", "series": "PCEPI" }
+      "value": "~3.8%",
+      "delta": "November",
+      "note": "calculated from the PCE price index on FRED (Nov 2026 vs Nov 2025)",
+      "source": {
+        "provider": "FRED",
+        "series": "PCEPI"
+      }
     },
     "dxy": {
       "label": "Dollar Index (DXY)",
-      "value": "~100.3",
-      "delta": "at a two-month high",
-      "note": "at a two-month high alongside the 10Y spike; held above ~100 as of 25 Sept. Exact intraday level not independently re-verified this cycle.",
-      "source": { "provider": "FRED", "series": "DTWEXBGS", "caveat": "DXY proper is ICE; DTWEXBGS is FRED's broad trade-weighted USD index — close proxy, label accordingly" }
+      "value": "100+",
+      "delta": "not refreshed since Sept",
+      "note": "last verified ~100.3 on 21 Sept 2026 — no verified year-end print in this update, see the live chart",
+      "source": {
+        "provider": "FRED",
+        "series": "DTWEXBGS",
+        "caveat": "DXY proper is ICE; DTWEXBGS is FRED's broad trade-weighted USD index — close proxy, label accordingly"
+      }
     },
     "biRate": {
       "label": "Bank Indonesia Rate",
-      "value": "5.75%",
-      "delta": "held on 22–23 Sept",
-      "note": "Bank Indonesia held the BI-Rate at 5.75% at the 22–23 September 2026 meeting — a stability decision as the rupiah was under pressure from rising US yields and a firm dollar",
-      "source": { "provider": "TradingEconomics", "series": "indonesia/interest-rate" }
+      "value": "6.25%",
+      "delta": "hiked 25bp on 16 Dec",
+      "note": "Bank Indonesia raised the BI-Rate to 6.25% at its 15–16 December meeting to support the rupiah and pre-empt imported inflation; it started 2026 at 4.75%",
+      "source": {
+        "provider": "TradingEconomics",
+        "series": "indonesia/interest-rate"
+      }
     },
     "usdidr": {
       "label": "USD/IDR",
-      "value": "~17,900",
-      "delta": "pressing 18,000",
-      "note": "around ~17,900–17,940 into mid-October (~17,936 on 15 Oct) — pressing the 18,000 line as US yields and the dollar stay firm; Bank Indonesia held at 5.75% on 22–23 Sept. Levels for 16–20 Oct not independently verified — see live macro board",
-      "source": { "provider": "TradingEconomics", "series": "indonesia/currency" }
+      "value": "~18,450–18,500",
+      "delta": "past the 18,000 line",
+      "note": "weakened through 18,000 during Q4; ~18,452 on 30 Dec and ~18,495 (BI mid-rate) on 31 Dec per Indonesian press",
+      "source": {
+        "provider": "TradingEconomics",
+        "series": "indonesia/currency"
+      }
     },
     "gold": {
       "label": "Gold (XAU)",
-      "value": "~$4,180",
-      "delta": "range-bound (mid-Oct)",
-      "note": "holding a ~$4,130–4,200 band through mid-October — low ~$4,125 (LBMA fix $4,124.55 on 8 Oct), back near ~$4,180 by 13 Oct — rising 10Y yields and a firm dollar keep capping the safe-haven bid; still well below January's ~$5,300–5,600 record",
-      "source": { "provider": "TradingView", "series": "TVC:GOLD", "caveat": "no free FRED/TE daily series; keep manual or use a market-data API in a later tier" }
+      "value": "~$3,580",
+      "delta": "about -17% in 2026",
+      "note": "spot ended 2026 near ~$3,580 (reports range ~$3,550–3,600) — far below January's ~$5,595 record and below October's ~$4,130–4,200 band",
+      "source": {
+        "provider": "TradingView",
+        "series": "TVC:GOLD",
+        "caveat": "no free FRED/TE daily series; keep manual or use a market-data API in a later tier"
+      }
     },
     "wti": {
       "label": "WTI Crude",
-      "value": "~$96",
-      "delta": "premium snapped back",
-      "note": "reversed back up from the early-Oct ~$82 dip to ~$96 — November futures settled ~$97.97 on 15 Oct (+~6% on the week). Ships are transiting Hormuz again (40+ in 24h) but flows run ~two-thirds of baseline and the risk premium returns without a formal US–Iran deal. Nothing formally signed, risk stays two-sided; see live macro board.",
-      "source": { "provider": "FRED", "series": "DCOILWTICO" }
+      "value": "~$81",
+      "delta": "+5.9% on 31 Dec",
+      "note": "settled $80.87 on 31 Dec, up 5.9% in a day on reports the White House was weighing new strikes on Iran (Brent $90.33); it had settled at $76.36 the session before",
+      "source": {
+        "provider": "FRED",
+        "series": "DCOILWTICO"
+      }
     }
   }
 }

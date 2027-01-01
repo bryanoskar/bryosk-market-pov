@@ -12,6 +12,37 @@
 
 ---
 
+## 2027-01-02 (Sabtu) — Automasi harian — angka pasar diperbarui ke tutup tahun 2026; penyebab arsip mati ketemu
+
+### 🐛 Temuan utama
+1. **Run otomatis terus terhenti.** Konten terakhir diperbarui 20 Oktober (74 hari lalu). Dari 19 run sebelum hari ini (12–31 Des), **semuanya berstatus "stopped"**; hanya run 30 Des yang menghasilkan commit. Banyak yang berhenti sekitar 49 menit setelah mulai. Run 31 Des yang saya periksa berhenti di langkah pertamanya, saat masih menunggu perintah dijalankan. Run hari ini juga sempat tertahan 44 menit di titik yang sama, lalu lanjut. **Dugaan saya (belum terbukti):** aplikasi menunggu izin yang tidak ada orang untuk menyetujuinya.
+2. **Arsip otomatis dimatikan GitHub.** Status workflow "Daily Archive" = `disabled_inactivity`: GitHub mematikan jadwal otomatis kalau repo lama tidak ada aktivitas. Run terakhirnya 20 Desember. Perlu dinyalakan lagi oleh Bryan (lihat bawah).
+3. **Isi situs bertentangan dengan harga live.** Teks bilang BTC "menekan resistance $80–85k", padahal harga live sekitar $49k. IHSG ditulis 5.800–6.100, padahal tutup tahun di 5.151.
+
+### ✅ Dikerjakan
+- **Fakta pasar diperbarui ke tutup tahun 2026** (Bottom Line, snapshot, papan Macro, bagian teknikal): S&P 500 7.265,61 · Nasdaq 24.493,17 · 10Y ~5,2% · Fed 4,00–4,25% · WTI $80,87 · emas ~$3.580 · IHSG 5.151,49 · rupiah ~18.450–18.500 · BI Rate 6,25% · Hang Seng 22.773 · Shanghai 3.611.
+- **Peringatan "data lama" diperbaiki.** Peringatan dari 30 Des akan hilang begitu tanggal halaman diganti, padahal opini di dalamnya masih dari Oktober. Sekarang ada dua tanggal: `feedTime` (fakta) dan `viewDate` (opini). Peringatan tetap muncul sampai opini benar-benar ditinjau, dan menyebut level mana saja yang sudah jebol.
+- **Teknikal kripto** memakai level saja, tanpa harga: support Oktober yang jebol kini ditulis sebagai resistance.
+- **Tesis XLE:** kutipan harga 25 Sept (~$92) sebelumnya ikut berubah mengikuti harga terbaru. Sekarang tetap ~$92.
+- **Verifikasi di browser:** 0 error, semua angka macro konsisten, link internal utama berfungsi, harga kripto live tampil.
+
+### ⚠️ Catatan ketelitian data
+- Inflasi CPI ~3,7% dan PCE ~3,8% (November) saya **hitung sendiri** dari indeks FRED; angka resmi CPI bisa beda 0,1.
+- 10Y 31 Des (~5,2%) dari berita; angka resmi FRED baru sampai 30 Des (5,06%).
+- DXY belum dapat angka akhir tahun yang terverifikasi (terakhir 21 Sept), dan ditulis begitu di papan.
+
+### ⏸ Butuh Bryan
+- **Tinjau ulang opini (paling penting):** posisi, skenario, tilt, daftar driver/berita, dan skor risiko (49) **tidak saya ubah** dan masih dari 20 Oktober. Banyak level acuannya sudah jebol. Yang paling mendesak: BTC/ETH (HOLD), BBCA dan CPIN (BUY), XLE (BUY).
+- **Nyalakan arsip:** GitHub → repo → tab Actions → "Daily Archive" → Enable workflow.
+- **Cek izin run otomatis:** buka salah satu run yang terhenti dan lihat apakah ada permintaan izin yang menunggu.
+- `crypto-monitor.html` masih belum dipublikasikan, menunggu keputusan Bryan.
+
+### ➡️ Berikutnya
+- **Auto-feed macro tanpa API key:** data FRED ternyata bisa diunduh gratis tanpa daftar. 10Y, suku bunga Fed, CPI, PCE, dan WTI bisa diperbarui otomatis lewat GitHub Actions. Ini kandidat terkuat run berikutnya, karena situs tidak lagi bergantung pada run harian yang sering mati.
+- Setelah itu Simulator Phase 2 (worst/base/bull).
+
+---
+
 ## 2026-10-20 (Selasa) — Automasi harian — selamatkan update 14 Okt yang nyangkut + koreksi besar: minyak BALIK NAIK ke ~$96
 
 ### 🐛 Stalled-run bug BERULANG LAGI — sekarang ada 3 pola kegagalan berbeda (prioritas tinggi)
@@ -500,11 +531,11 @@ Bryan minta langsung: refresh penuh **Macro Technicals + scenarios** biar cermin
 |---|---|---|
 | **Main site — daily read** | 🟢 Live | 7 tab (Journal disembunyikan sementara atas permintaan Bryan). Refresh harian via automation. Kartu Posisi BTC/ETH sekarang punya mini-sparkline 7D live (2026-08-09); saham menunggu sumber data. |
 | **Macro Dashboard (Plan A Tier 1)** | 🟢 Live | `macro.json` single-source + panel di tab Macro. Angka Gold/WTI/10Y/DXY di teks narasi lain (snapshot, techMacro, tesis XLE) sekarang ikut auto-sync dari `macro.json` (2026-08-08) — kelas bug kontradiksi harga (WTI $88/$90/$93/$77) tidak bisa terulang lagi untuk 4 angka ini. |
-| Plan A Tier 2 (auto-feed FRED/TE) | 🔵 Nunggu Bryan | Perlu API key (gratis). |
+| Plan A Tier 2 (auto-feed FRED/TE) | ⚪ Bisa dimulai | Bagian FRED (10Y, Fed, CPI, PCE, WTI) ternyata **tidak perlu API key** (diuji 2 Jan 2027). Data Indonesia dan emas masih perlu sumber lain. |
 | **Track Record dashboard** | 🟢 Live | `track-record.html` — timeline risk-score + call log. |
 | **Investment Simulator** | 🟢 Live (Phase 0) | `simulator.html`. Next: Phase 2 worst/base/bull. Refresh 5Y otomatis bulanan. |
 | **Crypto Monitor** | 🟡 Siap, nunggu publish | `crypto-monitor.html` sudah jadi & terverifikasi, tapi belum pernah di-push (Bryan pegang kendali). Link nav disembunyikan sementara biar tidak 404 di situs live — aktifkan begitu Bryan bilang go. |
 | Premium platform (paywall) | 🔵 Nunggu Bryan | Trakteer dulu → Vercel+Midtrans nanti. KYC. |
-| **Auto daily progress + journal** | 🔴 Bug terulang | Meski aturan "checkpoint dulu, riset belakangan" sudah ditambahkan ke prompt (20 Sept), sesi-sesi otomatis antara 21-30 Sept tidak berhasil push ke GitHub. Ada commit lokal yang tidak di-push (217d374) dan satu working copy besar yang tidak di-commit. Run otomatis perlu dilihat di platform (apakah mati sebelum langkah commit/push). Semua pending diperbaiki dan di-push di sesi hari ini (30 Sept). |
+| **Auto daily progress + journal** | 🔴 Sering terhenti | 19 run antara 12–31 Des 2026 semuanya "stopped", hanya satu yang commit. Dugaan: menunggu izin. Arsip otomatis juga dimatikan GitHub. Lihat entri 2 Jan 2027. |
 
 **Legenda:** 🟢 live/jalan · 🟡 sedang dikerjakan · 🔵 nunggu aksi Bryan · ⚪ ide/belum mulai
